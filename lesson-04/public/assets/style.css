@@ -1,0 +1,1318 @@
+:root {
+  /* --- Цвета --- */
+  --canvas: #f5f4f0;
+  --surface: #ffffff;
+  --ink: #242923;
+  --muted: #747a72;
+  --sage: #788879;
+  --sage-light: #e7ece5;
+  --warm: #f0e7db;
+  --border: #e4e5de;
+  --blue: #e3ebec;
+  --gold: #c29a62;
+  --rose: #b9786c;
+
+  /* --- Шрифты --- */
+  --font-main: sans-serif;
+  /* для заголовков, если в макете другой шрифт */
+  --font-accent: var(--font-main);
+
+  /* --- Тени --- */
+  --shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.08);
+
+  /* --- Анимация --- */
+  --transition: 0.2s ease;
+}
+
+/* #region base — общие настройки */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  height: 100%;
+  font-size: 62.5%; /* 1rem = 10px, но учитывает размер шрифта из настроек браузера */
+  -webkit-text-size-adjust: 100%; /* iOS не увеличивает шрифт при повороте экрана */
+  scroll-behavior: smooth; /* плавная прокрутка к якорям */
+}
+
+body {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column; /* шапка, контент, подвал — сверху вниз */
+  font-family: "Manrope", sans-serif;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance; /* ровнее переносит строки в многострочных заголовках */
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%; /* не шире родителя, но и не растягивается */
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit; /* иначе у полей и кнопок свой системный шрифт */
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Рамка фокуса — только при работе с клавиатуры */
+:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+
+/* Если в системе включено «Уменьшить движение» — отключаем анимации */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Контейнер: ограничивает ширину содержимого секции и ставит его по центру */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* #endregion */
+/* #region utilities — готовые классы */
+
+/* --- margin-top --- */
+.mt1 {
+  margin-top: 1rem;
+}
+.mt2 {
+  margin-top: 2rem;
+}
+.mt3 {
+  margin-top: 3rem;
+}
+.mt4 {
+  margin-top: 4rem;
+}
+.mt5 {
+  margin-top: 5rem;
+}
+.mt6 {
+  margin-top: 6rem;
+}
+.mt7 {
+  margin-top: 7rem;
+}
+.mt8 {
+  margin-top: 8rem;
+}
+.mt9 {
+  margin-top: 9rem;
+}
+.mt10 {
+  margin-top: 10rem;
+}
+.mt11 {
+  margin-top: 11rem;
+}
+.mt12 {
+  margin-top: 12rem;
+}
+.mt13 {
+  margin-top: 13rem;
+}
+.mt14 {
+  margin-top: 14rem;
+}
+.mt17 {
+  margin-top: 17rem;
+}
+
+/* --- margin-bottom --- */
+.mb1 {
+  margin-bottom: 1rem;
+}
+.mb2 {
+  margin-bottom: 2rem;
+}
+.mb3 {
+  margin-bottom: 3rem;
+}
+.mb4 {
+  margin-bottom: 4rem;
+}
+.mb5 {
+  margin-bottom: 5rem;
+}
+.mb6 {
+  margin-bottom: 6rem;
+}
+.mb7 {
+  margin-bottom: 7rem;
+}
+.mb8 {
+  margin-bottom: 8rem;
+}
+.mb9 {
+  margin-bottom: 9rem;
+}
+.mb10 {
+  margin-bottom: 10rem;
+}
+.mb11 {
+  margin-bottom: 11rem;
+}
+.mb12 {
+  margin-bottom: 12rem;
+}
+.mb13 {
+  margin-bottom: 13rem;
+}
+.mb14 {
+  margin-bottom: 14rem;
+}
+
+/* --- margin-left / margin-right --- */
+.ml03 {
+  margin-left: 0.3rem;
+}
+.ml1 {
+  margin-left: 1rem;
+}
+.ml15 {
+  margin-left: 1.5rem;
+}
+.ml2 {
+  margin-left: 2rem;
+}
+
+.mr1 {
+  margin-right: 1rem;
+}
+.mr15 {
+  margin-right: 1.5rem;
+}
+.mr_15 {
+  margin-right: -1.5rem;
+}
+.mr2 {
+  margin-right: 2rem;
+}
+
+.m0 {
+  margin: 0;
+}
+.m0_5 {
+  margin: 0 -5rem;
+}
+
+/* --- padding-top --- */
+.pt1 {
+  padding-top: 1rem;
+}
+.pt2 {
+  padding-top: 2rem;
+}
+.pt3 {
+  padding-top: 3rem;
+}
+.pt4 {
+  padding-top: 4rem;
+}
+.pt5 {
+  padding-top: 5rem;
+}
+.pt6 {
+  padding-top: 6rem;
+}
+.pt7 {
+  padding-top: 7rem;
+}
+.pt8 {
+  padding-top: 8rem;
+}
+.pt9 {
+  padding-top: 9rem;
+}
+.pt10 {
+  padding-top: 10rem;
+}
+.pt11 {
+  padding-top: 11rem;
+}
+.pt12 {
+  padding-top: 12rem;
+}
+.pt13 {
+  padding-top: 13rem;
+}
+.pt14 {
+  padding-top: 14rem;
+}
+.pt26 {
+  padding-top: 26rem;
+}
+
+/* --- padding-bottom --- */
+.pb1 {
+  padding-bottom: 1rem;
+}
+.pb2 {
+  padding-bottom: 2rem;
+}
+.pb3 {
+  padding-bottom: 3rem;
+}
+.pb4 {
+  padding-bottom: 4rem;
+}
+.pb5 {
+  padding-bottom: 5rem;
+}
+.pb6 {
+  padding-bottom: 6rem;
+}
+.pb7 {
+  padding-bottom: 7rem;
+}
+.pb8 {
+  padding-bottom: 8rem;
+}
+.pb9 {
+  padding-bottom: 9rem;
+}
+.pb10 {
+  padding-bottom: 10rem;
+}
+.pb11 {
+  padding-bottom: 11rem;
+}
+.pb12 {
+  padding-bottom: 12rem;
+}
+.pb13 {
+  padding-bottom: 13rem;
+}
+.pb14 {
+  padding-bottom: 14rem;
+}
+.pb15 {
+  padding-bottom: 15rem;
+}
+.pb16 {
+  padding-bottom: 16rem;
+}
+.pb18 {
+  padding-bottom: 18rem;
+}
+.pb20 {
+  padding-bottom: 20rem;
+}
+.pb27 {
+  padding-bottom: 27rem;
+}
+
+/* --- padding-left / padding-right --- */
+.pl15 {
+  padding-left: 1.5rem;
+}
+.pl2 {
+  padding-left: 2rem;
+}
+.pl11 {
+  padding-left: 11rem;
+}
+.pl_2 {
+  padding-left: 2%;
+}
+.pl_4 {
+  padding-left: 4%;
+}
+
+.pr15 {
+  padding-right: 1.5rem;
+}
+.pr2 {
+  padding-right: 2rem;
+}
+.pr4 {
+  padding-right: 4rem;
+}
+.pr37 {
+  padding-right: 37rem;
+}
+
+/* --- padding: все стороны --- */
+.p1 {
+  padding: 1rem;
+}
+.p2 {
+  padding: 2rem;
+}
+.p3 {
+  padding: 3rem;
+}
+.p4 {
+  padding: 4rem;
+}
+.p5 {
+  padding: 5rem;
+}
+
+/* --- padding: вертикаль_горизонталь --- */
+.p0_2 {
+  padding: 0 2rem;
+}
+.p0_35 {
+  padding: 0 3.5rem;
+}
+.p0_4 {
+  padding: 0 4rem;
+}
+.p0_5 {
+  padding: 0 5rem;
+}
+.p2_3 {
+  padding: 2rem 3rem;
+}
+.p5_2 {
+  padding: 5rem 2rem;
+}
+.p7_0 {
+  padding: 7rem 0;
+}
+.p7_2 {
+  padding: 7rem 2rem;
+}
+
+/* --- flex --- */
+.d-flex {
+  display: flex;
+}
+.f-column {
+  flex-direction: column;
+}
+.f-row-reverse {
+  flex-direction: row-reverse;
+}
+.f-column-reverse {
+  flex-direction: column-reverse;
+}
+.f-wrap {
+  flex-wrap: wrap;
+}
+.no-wrap {
+  flex-wrap: nowrap;
+}
+.f-grow {
+  flex-grow: 1;
+}
+.f-shrink0 {
+  flex-shrink: 0;
+}
+
+.jcs {
+  justify-content: flex-start;
+}
+.jcc {
+  justify-content: center;
+}
+.jce {
+  justify-content: flex-end;
+}
+.jcsb {
+  justify-content: space-between;
+}
+.jcsa {
+  justify-content: space-around;
+}
+
+.ais {
+  align-items: flex-start;
+}
+.aic {
+  align-items: center;
+}
+.aie {
+  align-items: flex-end;
+}
+
+/* --- gap --- */
+.g1 {
+  gap: 1rem;
+}
+.g2 {
+  gap: 2rem;
+}
+.g3 {
+  gap: 3rem;
+}
+.g4 {
+  gap: 4rem;
+}
+.g5 {
+  gap: 5rem;
+}
+.rg10 {
+  row-gap: 10rem; /* только между рядами */
+}
+
+/* --- ширина в процентах --- */
+.w5 {
+  width: 5%;
+}
+.w10 {
+  width: 10%;
+}
+.w13 {
+  width: 13%;
+}
+.w15 {
+  width: 15%;
+}
+.w20 {
+  width: 20%;
+}
+.w21 {
+  width: 21%;
+}
+.w25 {
+  width: 25%;
+}
+.w28 {
+  width: 28%;
+}
+.w30 {
+  width: 30%;
+}
+.w33 {
+  width: 33%;
+}
+.w35 {
+  width: 35%;
+}
+.w40 {
+  width: 40%;
+}
+.w45 {
+  width: 45%;
+}
+.w49 {
+  width: 49%;
+}
+.w50 {
+  width: 50%;
+}
+.w55 {
+  width: 55%;
+}
+.w60 {
+  width: 60%;
+}
+.w65 {
+  width: 65%;
+}
+.w70 {
+  width: 70%;
+}
+.w73 {
+  width: 73%;
+}
+.w75 {
+  width: 75%;
+}
+.w80 {
+  width: 80%;
+}
+.w83 {
+  width: 83%;
+}
+.w85 {
+  width: 85%;
+}
+.w90 {
+  width: 90%;
+}
+.w100 {
+  width: 100%;
+}
+
+/* --- ширина в rem --- */
+.w20r {
+  width: 20rem;
+}
+.w25r {
+  width: 25rem;
+}
+.mw35 {
+  max-width: 35rem;
+}
+.mw38 {
+  max-width: 38rem;
+}
+
+/* --- колонки: доля ширины минус зазор --- */
+.col1 {
+  width: calc(100% - 10px);
+}
+.col11 {
+  width: calc(100% - 20px);
+}
+.col2 {
+  width: calc(100% / 2 - 10px);
+}
+.col22 {
+  width: calc(100% / 2 - 5px);
+}
+.col3 {
+  width: calc(100% / 3 - 10px);
+}
+.col33 {
+  width: calc(100% / 3 - 20px);
+}
+.col333 {
+  width: calc(100% / 3 - 30px);
+}
+.col4 {
+  width: calc(100% / 4 - 10px);
+}
+.col44 {
+  width: calc(100% / 4 - 20px);
+}
+.col5 {
+  width: calc(100% / 5 - 10px);
+}
+.col6 {
+  width: calc(100% / 6 - 20px);
+}
+.col8 {
+  width: calc(100% - 100% / 3 - 5px);
+}
+.col9 {
+  width: calc(100% - 100% / 4 - 5px);
+}
+
+/* --- ряды: точная доля ширины без зазора --- */
+.row1 {
+  width: 100%;
+}
+.row2 {
+  width: calc(100% / 2);
+}
+.row3 {
+  width: calc(100% / 3);
+}
+.row4 {
+  width: calc(100% / 4);
+}
+.row5 {
+  width: calc(100% / 5);
+}
+
+/* --- высота --- */
+.h100 {
+  height: 100%;
+}
+
+/* --- выравнивание текста --- */
+.left {
+  text-align: left;
+}
+.center {
+  text-align: center;
+}
+.right {
+  text-align: right;
+}
+
+/* #endregion */
+
+/* #region general */
+.icon {
+  width: 19px;
+}
+.t1 {
+  font-size: 4rem;
+}
+.t2 {
+  font-size: 2.9rem;
+}
+.t3 {
+  font-size: 2rem;
+}
+.p10 {
+  font-size: 1rem;
+}
+.white {
+  color: var(--surface);
+}
+.dark {
+  color: var(--ink);
+}
+.base {
+  color: var(--muted);
+}
+.light {
+  color: var(--sage-light);
+}
+.btn__accent {
+  background-color: var(--sage);
+  position: relative;
+  padding: 7px 10px;
+  padding-right: 40px;
+  border-radius: 10px;
+  color: var(--surface);
+}
+.btn__accent img {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+/* #endregion */
+
+/* #region header   */
+header {
+  padding: 2rem;
+}
+.logo__img {
+  background-color: var(--sage);
+  padding: 1rem;
+  color: var(--surface);
+  font-size: 2.2rem;
+  border-radius: 13px;
+  font-weight: 800;
+  line-height: 1;
+  padding-bottom: 1.3rem;
+}
+.logo__text-title {
+  font-size: 2rem;
+}
+.logo__text {
+  font-size: 1rem;
+  color: #747a72;
+  font-weight: 300;
+}
+.avatar {
+  background-color: var(--warm);
+  padding: 11px;
+  border-radius: 50%;
+  font-weight: 600;
+}
+.header__items input {
+  border: none;
+}
+/* #endregion */
+
+/* #region content */
+.sidebar {
+  width: 250px;
+  padding: 16px;
+}
+.sidebar nav {
+  color: var(--sage);
+  font-size: 1.4rem;
+}
+.sidebar nav a {
+  padding: 12px 14px;
+  border-radius: 10px;
+}
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background-color: var(--sage-light);
+  transition: all 0.3s;
+}
+main {
+  flex-grow: 1;
+  background-color: var(--sage-light);
+}
+.greeting span {
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.greeting p {
+}
+.hero {
+  background-color: #414c43;
+  border-radius: 15px;
+  padding: 0 38px;
+}
+.hero__img {
+  background-image: url(imgs/daily\ focus.png);
+  width: calc(100% / 3);
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-top-right-radius: 20px;
+  border-top-left-radius: 20px;
+}
+.hero__content {
+  width: calc(100% / 3);
+}
+/* #endregion */
+
+/* #region section-head — заголовок секции + ссылка справа */
+.section-head__link {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.section-head__link:hover {
+  color: var(--ink);
+}
+/* #endregion */
+
+/* #region today — План на сегодня + Погода + Темп */
+.today__plan {
+  flex-grow: 1; /* левая колонка забирает всё свободное место */
+}
+.today__side {
+  width: 37.5rem;
+  flex-shrink: 0; /* правая колонка не сжимается — всегда 375px */
+}
+
+/* Список задач */
+.tasks {
+  flex-grow: 1; /* растягивается до низа колонки — карточки слева и справа заканчиваются на одной линии */
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0 2rem;
+}
+.task {
+  padding: 2rem 0;
+}
+/* «+» — соседний элемент: линия сверху у каждой задачи, кроме первой */
+.task + .task {
+  border-top: 1px solid var(--border);
+}
+.task__circle {
+  width: 2rem;
+  height: 2rem;
+  border: 1.5px solid var(--border);
+  border-radius: 50%; /* квадрат превращается в круг */
+  flex-shrink: 0; /* без этого круг сплющивается, если текст длинный */
+}
+.task__text {
+  flex-grow: 1; /* толкает метку «Обычный» к правому краю */
+}
+.task__title {
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+.task__meta {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+.tag {
+  font-size: 1.1rem;
+  color: var(--muted);
+  background-color: var(--sage-light);
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px; /* очень большое скругление — форма «таблетки» */
+}
+
+/* Погода */
+.weather {
+  background-color: var(--blue);
+  border-radius: 20px;
+  padding: 2.4rem;
+}
+.weather__city {
+  text-transform: uppercase; /* в HTML пишем обычно, CSS делает заглавными */
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.weather__temp {
+  font-size: 5.2rem;
+  line-height: 1; /* убирает лишнее место над и под крупными цифрами */
+  margin: 2rem 0 1.6rem;
+}
+.weather__range {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-top: 1.2rem;
+}
+
+/* Ваш темп сегодня */
+.pace {
+  flex-grow: 1; /* растягивается до низа колонки, как список задач */
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.4rem 2rem;
+}
+.pace__title {
+  font-size: 1.4rem;
+}
+/* Полоса прогресса: дорожка + заливка внутри неё */
+.pace__track {
+  height: 0.6rem;
+  background-color: var(--sage-light);
+  border-radius: 999px;
+  overflow: hidden; /* обрезает углы заливки по скруглению дорожки */
+}
+.pace__fill {
+  height: 100%; /* ширину задаём в HTML: style="width: 60%" — от ширины дорожки */
+  background-color: var(--sage);
+}
+/* #endregion */
+
+/* #region quick-access — Быстрый доступ */
+.quick-access__item {
+  flex: 1; /* три карточки одинаковой ширины, независимо от длины текста */
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.6rem;
+  transition: box-shadow var(--transition);
+}
+.quick-access__item:hover {
+  box-shadow: var(--shadow);
+}
+.quick-access__item img {
+  background-color: var(--sage-light);
+  padding: 7px;
+  border-radius: 10px;
+}
+.quick-access__name {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+/* #endregion */
+
+/* #region inspiration — Идея дня */
+.idea {
+  background-color: var(--warm);
+  border-radius: 24px;
+  padding: 2rem 4rem 2rem 2rem;
+}
+.idea__img {
+  width: 37.5rem;
+  border-radius: 16px;
+}
+.idea__content {
+  flex-grow: 1; /* занимает место между картинкой и стрелкой */
+}
+.idea__label {
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+/* Точки слайдера */
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background-color: var(--sage);
+  opacity: 0.4; /* неактивная точка — полупрозрачная */
+}
+.dot--active {
+  width: 2.2rem; /* активная точка — вытянутая полоска */
+  border-radius: 999px;
+  opacity: 1;
+}
+/* Стрелка: та же иконка ↗, что в кнопке hero, повёрнутая на 45° */
+.idea__next img {
+  transform: rotate(45deg);
+}
+/* #endregion */
+
+/* #region moments — Моменты для вдохновения */
+.moments__item {
+  flex: 1; /* три картинки одинаковой ширины */
+  border-radius: 16px 16px 0 0; /* скругляем только верхние углы */
+  overflow: hidden; /* картинка не вылезает за скругление при увеличении */
+}
+.moments__item img {
+  width: 100%;
+  transition: transform var(--transition);
+}
+.moments__item:hover img {
+  transform: scale(1.05); /* картинка чуть увеличивается, рамка остаётся на месте */
+}
+/* #endregion */
+
+/* #region footer */
+.content {
+  flex-grow: 1; /* контент забирает высоту — подвал прижат к низу экрана */
+}
+.footer {
+  background-color: var(--border);
+  padding: 2.4rem 2.8rem;
+  font-size: 1.4rem;
+}
+.footer__title {
+  font-size: 2rem;
+  font-weight: 700;
+}
+/* #endregion */
+
+/* =========================================================
+   СТРАНИЦА «МОИ ЗАДАЧИ» (tasks.html)
+   ========================================================= */
+
+/* #region stats — три карточки статистики */
+.stat {
+  flex: 1; /* три карточки одинаковой ширины */
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+}
+.stat__label {
+  font-size: 1.2rem;
+}
+.stat__num {
+  font-size: 2.8rem;
+  font-weight: 600;
+}
+.stat__note {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+/* #endregion */
+
+/* #region filters — фильтры и поиск */
+.filters {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 2rem 1rem 1rem;
+}
+.filter {
+  font-size: 1.2rem;
+  color: var(--muted);
+  padding: 0.6rem 1.8rem;
+  border-radius: 999px;
+}
+.filter:hover,
+.filter--active {
+  background-color: var(--sage-light);
+}
+.filters__search {
+  border: none;
+  outline: none; /* рамку фокуса не рисуем: поле и так видно по мигающему курсору */
+}
+/* #endregion */
+
+/* #region task-list — карточка со списком задач */
+/* Сами задачи (.task, .task__circle, .tag) — уже готовы на главной */
+.task-list {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2rem 2.4rem 3rem;
+}
+/* #endregion */
+
+/* #region tip — небольшой совет */
+.tip {
+  background-color: var(--blue); /* в макете --sage-light, но у нашего main такой же фон — блок бы слился */
+  border-radius: 16px;
+  padding: 2rem 2.8rem;
+}
+.tip__title {
+  font-weight: 600;
+  color: var(--muted);
+}
+/* #endregion */
+
+/* #region modal — модальное окно */
+
+/* Затемнённый фон на весь экран. По умолчанию спрятан */
+.modal {
+  display: none; /* окна нет на странице */
+  position: fixed; /* привязан к окну браузера, а не к странице — не уезжает при прокрутке */
+  inset: 0; /* то же, что top: 0; right: 0; bottom: 0; left: 0 — растянуть на весь экран */
+  background-color: rgba(36, 41, 35, 0.4); /* цвет --ink, прозрачность 40% */
+  justify-content: center; /* окно по центру по горизонтали */
+  align-items: center; /* и по вертикали */
+}
+/* Этот класс добавляет JavaScript — окно появляется */
+.modal--open {
+  display: flex;
+}
+
+/* Белое окно с формой */
+.modal__window {
+  position: relative; /* точка отсчёта для крестика */
+  width: 62rem;
+  background-color: var(--surface);
+  border-radius: 24px;
+  padding: 3.2rem;
+}
+.modal__close {
+  position: absolute; /* крестик в правом верхнем углу окна */
+  top: 2rem;
+  right: 2.4rem;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--muted);
+}
+.modal__label {
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--sage);
+}
+
+/* Поле формы: рамка, внутри — подпись и само поле */
+.field {
+  display: flex;
+  flex-direction: column; /* подпись над полем */
+  gap: 0.6rem;
+  flex: 1; /* «Срок» и «Приоритет» — одинаковой ширины */
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+}
+/* :focus-within — у .field есть элемент в фокусе (курсор в поле) */
+.field:focus-within {
+  border-color: var(--sage);
+}
+.field__label {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+.field input,
+.field textarea,
+.field select {
+  border: none;
+  outline: none; /* фокус показывает рамка .field */
+  background: none;
+  font-size: 1.4rem;
+}
+
+/* Категории: радиокнопка + текст в «таблетке» */
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+  background-color: var(--sage-light);
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip input {
+  accent-color: var(--sage); /* цвет отмеченной радиокнопки */
+}
+
+/* Кнопка «Отмена» */
+.btn__light {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 24px;
+}
+/* #endregion */
+.info::before {
+  content: ""; /* Обязательно */
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  background-image: url("../assets/imgs/daily\ focus.png"); /* путь к файлу */
+  background-size: contain;
+  background-repeat: no-repeat;
+  margin-right: 8px;
+  background-position: 3px 4px;
+}
+.hover_move {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  min-width: 30rem;
+}
+
+.hover_move:after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  bottom: 0;
+  background-color: green;
+  left: 0;
+}
+.hover_move:before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  bottom: 0;
+  background-color: green;
+  left: -102%;
+}
+.hover_move:hover:after {
+  transition: all 1s;
+  left: 100%;
+}
+.hover_move:hover:before {
+  transition: all 1s;
+  transition-delay: 0.5s;
+  left: 0;
+}
+
+.circle {
+  margin-left: 3rem;
+  position: relative;
+}
+.circle::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  background: red;
+  border-radius: 50%;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #222;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background-color: #0077cc;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+.cta {
+  display: inline-block;
+  padding: 10px 16px;
+  background-color: #0077cc;
+  color: white;
+  text-decoration: none;
+}
+
+.cta::after {
+  content: "←";
+  display: inline-block;
+  margin-right: 8px;
+  transition: transform 0.2s ease;
+}
+
+.cta:hover::after {
+  transform: translateX(-5px);
+}
+
+/* TaskBoard: кнопки в карточке задачи */
+.task__circle {
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.task__delete {
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.task__delete:hover {
+  color: var(--rose);
+}
+
+/* Выполненная задача */
+.task--done .task__circle {
+  background-color: var(--sage);
+  border-color: var(--sage);
+}
+.task--done .task__title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Пустой список */
+.task-list__empty {
+  padding: 2rem 0;
+  color: var(--muted);
+}
+
+/* React: страница теперь внутри #root */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Звёздочка «важная задача» */
+.task__star {
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--sage);
+}
+
+/* Форма: неактивная кнопка и текст ошибки */
+.btn__accent:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.field__error {
+  font-size: 1.2rem;
+  color: var(--rose);
+}
